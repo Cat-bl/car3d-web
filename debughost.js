@@ -2,7 +2,7 @@
    卡片照常走车机上那条路（新版宿主格式：{data: 业务树}、数字编码、同节点伴随属性）。车机上（或测试注入了 mock）已经有 uiplus，这里什么都不做。
    车况默认是一台停着的车，不会自己变：调试面板（debugpanel.js）里选了哪项才改哪项、勾了"自动"的才自己变。
    覆盖接口文档里除 ADAS 以外的全部接口：车况、媒体与歌词、安卓系统数据、宿主信息与能力目录、窗口（全屏、状态栏、导航栏、沉浸模式）、
-   页面加载遮罩、80 项原生操作、组合执行、模型工具；还能模拟车控权限关着、连接断开、订阅失败、卡片被藏起来。
+   页面加载遮罩、81 项原生操作、组合执行、模型工具；还能模拟车控权限关着、连接断开、订阅失败、卡片被藏起来。
    接口目录（字段 uiplus-fields.js、操作和模型工具 debug-catalog.js，_tools/gen/uiplus-catalog.mjs 从文档生成）和面板 debugpanel.js 第一次用到时才加载。
    对面板、测试：window.D3Debug（见文件末尾）。全部 ES5。 */
 (function () {
@@ -71,6 +71,8 @@
     // 停着的车：雷达没在工作（null）；告警照文档说的实车采样——盲区 null、开门预警和后方横向预警 0
     'ac.windMode': 1, 'ac.controlMode': 1, 'ac.rear.windMode': 1, 'ac.rear.temperature': 24, 'ac.rear.temperatureUnit': 1, 'ac.rear.fanLevel': 0,
     'ac.rear.power': 0, 'ac.rear.controlMode': 1, 'motor.front.rpm': 0, 'motor.rear.rpm': 0,
+    // 方向盘加热 1 关；车门锁、远程解锁只有原码 0 / 1（含义按车型定），随便给一个
+    'steeringWheel.heating': 1, 'body.doors.lockState': 1, 'body.doors.remoteUnlocking': 0,
     'warning.bsd.left': null, 'warning.bsd.right': null, 'warning.dow.left': 0, 'warning.dow.right': 0, 'warning.rcta.left': 0, 'warning.rcta.right': 0
   };
   ['leftFront', 'rightFront', 'leftRear', 'rightRear', 'left', 'right', 'frontLeftMid', 'frontRightMid', 'middleRear'].forEach(function (k) { DEF_V['radar.distance.' + k] = null; });
@@ -426,6 +428,7 @@
     'system.sendBroadcast': broadcast,
     'vehicle.seat.setHeating': function (p, l) { return setV('seat.' + p + '.heating', l + 1); },
     'vehicle.seat.setVentilation': function (p, l) { return setV('seat.' + p + '.ventilation', l + 1); },
+    'vehicle.steeringWheel.setHeating': function (e) { return setV('steeringWheel.heating', e ? 2 : 1); },
     'vehicle.body.setWindowsMode': windows,
     'vehicle.body.operateSunroof': function (a) { var p = { close: 0, open: 100, comfort: 80, vent: 15 }[a]; return p === undefined ? null : setV('body.sunroof.position', p); },
     'vehicle.body.operateSunshade': function (a) { var p = { close: 0, open: 100 }[a]; return p === undefined ? null : setV('body.sunshade.position', p); },
@@ -682,7 +685,7 @@
   };
   Object.keys(WIN).forEach(function (k) { U.windows[k] = function () { var a = args(arguments); return call('windows.' + k, a, function () { return WIN[k](a); }); }; });
   Object.keys(PAGE).forEach(function (k) { U.page[k] = function () { var a = args(arguments); return call('page.' + k, a, function () { return PAGE[k](a); }, k === 'ready'); }; });
-  // 80 项原生操作按方法名装到对应分组（名字在接口目录里，这里写死一份，不用等目录加载完就能判断有没有这个方法）
+  // 81 项原生操作按方法名装到对应分组（名字在接口目录里，这里写死一份，不用等目录加载完就能判断有没有这个方法）
   ('apps.launch system.back system.home system.recents system.screenshot system.sleep ui.announce ui.toast windows.openPip windows.toggleFloating windows.togglePip ' +
     'media.floatingLyrics.setMode media.next media.pause media.play media.previous media.restoreLastSource media.togglePlayPause ' +
     'vehicle.ac.adjustDriverTemperature vehicle.ac.adjustFanLevel vehicle.ac.setCirculation vehicle.ac.setCompressor vehicle.ac.setDriverTemperature vehicle.ac.setFanLevel ' +
@@ -695,7 +698,7 @@
     'vehicle.light.operateReadingLight vehicle.light.setAmbientBrightness vehicle.light.setAmbientColor vehicle.light.setAmbientMusicMode vehicle.light.setDaytimeRunning ' +
     'vehicle.light.setDynamicColorful vehicle.light.setLowBeam vehicle.light.toggleDaytimeRunning vehicle.seat.cycleHeating vehicle.seat.cycleVentilation ' +
     'vehicle.seat.setHeating vehicle.seat.setVentilation display.setAmbientBreathBrightness display.setAmbientBreathMode display.setAmbientMusicControl display.setRotation ' +
-    'instrument.setBacklight instrument.setMapZoom').split(' ').forEach(function (m) {
+    'instrument.setBacklight instrument.setMapZoom vehicle.steeringWheel.setHeating').split(' ').forEach(function (m) {
     var p = m.split('.'), n = U;
     for (var i = 0; i < p.length - 1; i++) n = n[p[i]] = n[p[i]] || {};
     n[p[p.length - 1]] = function () { return action(m, args(arguments)); };

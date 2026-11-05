@@ -118,7 +118,7 @@
     var o = D.host(), h = '';
     h += '<div class="set-row col"><span class="set-lb">卡片窗口（getInfo().hostType）<small>换了会像车机一样换成新页面（刷新），改过的值都还在</small></span>' +
       seg('htype', [['preview', '预览'], ['dualPip', '画中画'], ['floating', '悬浮窗'], ['fullscreen', '全屏']], o.type) + '</div>';
-    h += '<div class="set-row"><span class="set-lb">车控权限<small>关着：80 项原生操作（含播放控制、播报）都返回 PERMISSION_DENIED</small></span><button type="button" class="sw' + (o.control ? ' on' : '') + '" data-a="hctl"><i></i></button></div>';
+    h += '<div class="set-row"><span class="set-lb">车控权限<small>关着：81 项原生操作（含播放控制、播报）都返回 PERMISSION_DENIED</small></span><button type="button" class="sw' + (o.control ? ' on' : '') + '" data-a="hctl"><i></i></button></div>';
     h += '<div class="set-row col"><span class="set-lb">连接<small>断开：订阅收到 BACKEND_UNAVAILABLE、请求失败；恢复时补发完整快照</small></span>' + seg('honline', [[true, '正常'], [false, '断开']], o.online) + '</div>';
     h += '<div class="set-row col"><span class="set-lb">下几次订阅失败<small>' + (o.fail ? '还剩 ' + o.fail + ' 次' : '卡片切页、重订时用得上') + '</small></span>' + seg('hfail', [[0, '不失败'], [1, '下 1 次'], [3, '下 3 次']], o.fail > 1 ? 3 : o.fail) +
       seg('hcode', [['BUSY', 'BUSY'], ['RESOURCE_LIMIT', 'RESOURCE_LIMIT']], o.failCode) + '</div>';

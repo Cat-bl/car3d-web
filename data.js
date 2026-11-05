@@ -24,7 +24,7 @@
     // 车况图标：空调、座椅（加热、通风、主驾安全带）、驾驶 / 能源模式、能量回收、声浪、保电、无线充电、PM2.5、坡度、转速、静音
     'ac.power', 'ac.compressor', 'ac.driverTemperature', 'ac.fanLevel', 'ac.circulation', 'ac.frontDefrost', 'ac.rearDefrost',
     'ac.controlMode', 'ac.windMode', 'ac.rear.power', 'ac.rear.temperature', 'ac.rear.fanLevel', 'ac.rear.controlMode', 'ac.rear.windMode', // 自动 / 手动、送风方向、后排空调
-    'seat.driver.heating', 'seat.passenger.heating', 'seat.driver.ventilation', 'seat.passenger.ventilation',
+    'seat.driver.heating', 'seat.passenger.heating', 'seat.driver.ventilation', 'seat.passenger.ventilation', 'steeringWheel.heating',
     'seat.driver.beltFastened', // 副驾、后排安全带不订：宿主报的不准（实测扣没扣都是已系），只有主驾有数据
     'energy.operationMode', 'energy.mode', 'energy.regenerationLevel', 'energy.simulator', 'energy.socSave', 'energy.socTarget',
     'energy.wirelessCharging', 'energy.wirelessChargingState', 'environment.pm25.indoor', 'environment.pm25.indoorLevel', 'environment.slope', 'engine.rpm', 'audio.muted',
@@ -59,7 +59,7 @@
     'energy.operationMode': { 1: 'eco', 2: 'sport', 3: 'comfort' }, 'energy.mode': { 1: 'ev', 3: 'hev' }, 'energy.regenerationLevel': { 1: 'standard', 2: 'high' },
     'energy.simulator': B01, 'energy.socSave': { 1: false, 2: true }, 'energy.wirelessCharging': B12, // 保电：1 智能、2 强制（true）
     'energy.wirelessChargingState': { 0: 'charging', 1: 'full', 2: 'fault', 3: 'standby' }, 'energy.charging.type': { 1: 'default', 2: 'ac', 3: 'vtog', 4: 'gbDc', 5: 'gbNonDc' },
-    'body.windows.ventilation': B01, 'body.windows.halfOpen': B01, 'audio.muted': B01,
+    'body.windows.ventilation': B01, 'body.windows.halfOpen': B01, 'audio.muted': B01, 'steeringWheel.heating': { 1: false, 2: true }, // 方向盘加热：1 关、2 开
     'ac.controlMode': AUTO, 'ac.rear.controlMode': AUTO, 'ac.rear.power': B01, 'ac.windMode': WIND, 'ac.rear.windMode': WIND
   };
   // 带单位编码的：编码 → 单位名（厂商标签，不换算）
